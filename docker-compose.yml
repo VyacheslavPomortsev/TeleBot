@@ -1,0 +1,21 @@
+version: "3.8"
+services:
+  validator:
+    build: .
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      PROVIDER: ${PROVIDER:-openai}
+      MODEL: ${MODEL:-gpt-4o-mini}
+    ports:
+      - "8000:8000"
+  bot_py:
+    image: python:3.11-slim
+    working_dir: /bot
+    volumes:
+      - ./bot:/bot
+    command: bash -lc "pip install -r requirements.txt && python telegram_bot.py"
+    environment:
+      BOT_TOKEN: ${BOT_TOKEN}
+      VALIDATOR_URL: http://validator:8000/validate
+    depends_on: [validator]

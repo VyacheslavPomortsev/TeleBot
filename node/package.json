@@ -1,0 +1,23 @@
+{
+  "name": "telegram-photo-task-bot",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "bot": "node dist/bot.js",
+    "dev": "tsx src/server.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.25.1",
+    "express": "^4.19.2",
+    "node-fetch": "^3.3.2",
+    "openai": "^4.57.0",
+    "telegraf": "^4.16.3",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "tsx": "^4.17.0",
+    "typescript": "^5.5.4"
+  }
+}
